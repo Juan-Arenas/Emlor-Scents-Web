@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Emler Scents - Perfumería exclusiva de decants y fragancias completas árabes y de nicho. Encuentra tu fragancia ideal para el día a día o salidas nocturnas.">
+    <title>Emler Scents | Decants de Perfumería Exclusiva</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    <!-- FontAwesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Header / Navbar -->
+    <header class="main-header">
+        <div class="header-container">
+            <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+            
+            <div class="logo">
+                <a href="#">EMLER SCENTS</a>
+            </div>
+            
+            <nav class="nav-menu" id="navMenu">
+                <ul>
+                    <li><a href="#catalogo" class="nav-link active" data-filter="all">Todos</a></li>
+                    <li><a href="#catalogo" class="nav-link" data-filter="arabes">Árabes</a></li>
+                    <li><a href="#catalogo" class="nav-link" data-filter="nichos">Nichos</a></li>
+                    <li><a href="#combos" class="nav-link">Combos</a></li>
+                    <li><a href="#decants-info" class="nav-link">¿Qué es un Decant?</a></li>
+                </ul>
+            </nav>
+            
+            <div class="header-actions">
+                <button class="search-btn" id="searchBtn" aria-label="Buscar perfume">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                </button>
+                <button class="cart-btn" id="cartBtn" aria-label="Ver carrito">
+                    <i class="fa-solid fa-bag-shopping"></i>
+                    <span class="cart-count" id="cartCount">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Search Overlay -->
+    <div class="search-overlay" id="searchOverlay">
+        <div class="search-box">
+            <input type="text" id="searchInput" placeholder="Busca por nombre, notas (vainilla, coco...) u ocasión...">
+            <button class="close-search" id="closeSearch"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+    </div>
+
+    <!-- Hero / Decant definition -->
+    <section class="hero-section" id="decants-info">
+        <div class="hero-content">
+            <span class="subtitle">Emler Scents</span>
+            <h1 class="main-title">Perfumería de Nicho & Árabe</h1>
+            <p class="tagline">Descubre fragancias exclusivas sin comprometerte a una botella completa.</p>
+            
+            <div class="decant-explanation">
+                <div class="decant-card">
+                    <i class="fa-solid fa-filter"></i>
+                    <h3>¿Qué es un Decant?</h3>
+                    <p>Es una muestra de perfume 100% original extraída directamente del frasco de fábrica a un atomizador de menor tamaño (10ml, 5ml). Perfecto para probar cómo evoluciona en tu piel antes de adquirir la presentación de 100ml.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Filters Section (Occasions & Categories) -->
+    <section class="filter-section">
+        <div class="section-title-wrap">
+            <h2 class="section-title">Nuestra Colección</h2>
+            <p class="section-subtitle">Filtra por la ocasión ideal o la categoría que buscas</p>
+        </div>
+        
+        <div class="filters-container">
+            <div class="filter-group">
+                <span class="filter-label">Ocasión:</span>
+                <div class="filter-buttons">
+                    <button class="filter-tag active" data-occasion="all">Cualquier Ocasión</button>
+                    <button class="filter-tag" data-occasion="dia">Día a Día</button>
+                    <button class="filter-tag" data-occasion="noche">Salidas Nocturnas</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Catalog (Products Grid) -->
+    <section class="products-section" id="catalogo">
+        <div class="products-grid" id="productsGrid">
+            <!-- Products will be generated dynamically by JavaScript -->
+        </div>
+    </section>
+
+    <!-- Combos Section -->
+    <section class="combos-section" id="combos">
+        <div class="section-title-wrap">
+            <h2 class="section-title">Combos Exclusivos</h2>
+            <p class="section-subtitle">Selecciones diseñadas para los gustos más exigentes con precios especiales</p>
+        </div>
+        <div class="combos-grid" id="combosGrid">
+            <!-- Combos generated dynamically -->
+        </div>
+    </section>
+
+    <!-- Cart Drawer -->
+    <div class="cart-drawer" id="cartDrawer">
+        <div class="cart-header">
+            <h3>Tu Carrito</h3>
+            <button class="close-cart" id="closeCart"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="cart-items" id="cartItems">
+            <!-- Dynamic Cart Items -->
+            <p class="empty-message">Tu carrito está vacío.</p>
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Total:</span>
+                <span id="cartTotalValue">$0 COP</span>
+            </div>
+            <button class="checkout-btn" id="checkoutBtn">Finalizar Compra por WhatsApp</button>
+        </div>
+    </div>
+    
+    <!-- Cart Overlay backdrop -->
+    <div class="cart-backdrop" id="cartBackdrop"></div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-brand">
+                <h2>EMLER SCENTS</h2>
+                <p>Perfumería Premium, Nicho y Árabe en decants originales.</p>
+            </div>
+            <div class="footer-links">
+                <h3>Secciones</h3>
+                <ul>
+                    <li><a href="#catalogo">Catálogo</a></li>
+                    <li><a href="#combos">Combos</a></li>
+                    <li><a href="#decants-info">¿Qué son Decants?</a></li>
+                </ul>
+            </div>
+            <div class="footer-contact">
+                <h3>Contacto</h3>
+                <p><i class="fa-brands fa-whatsapp"></i> +57 300 000 0000</p>
+                <p><i class="fa-regular fa-envelope"></i> info@emlerscents.com</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Emler Scents. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <!-- Floating WhatsApp Button -->
+    <a href="https://wa.me/573000000000?text=Hola%20Emler%20Scents!%20Me%20interesa%20conocer%20más%20sobre%20tus%20perfumes." class="whatsapp-float" target="_blank" rel="noopener noreferrer" aria-label="Contacto directo por WhatsApp">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+
+    <script src="app.js"></script>
+</body>
+</html>
